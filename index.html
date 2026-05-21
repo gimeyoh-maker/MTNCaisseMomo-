@@ -1,0 +1,1633 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>MoMoCaisse Elite Pro 🇧🇯</title>
+    
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#0b0f19">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="MoMoCaisse">
+    
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iI0ZGQ0MwMCIvPjxlbGxpcHNlIGN4PSIyNTYiIGN5PSIyNTYiIHJ4PSIxOTAiIHJ5PSIxMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNEI4NyIgc3Ryb2tlLXdpZHRoPSIyNSIvPjx0ZXh0IHg9IjI1NiIgeT0iMzAyIiBmb250LWZhbWlseT0nQXJpYWwsIEhlbHZldGljYScgZm9udC13ZWlnaHQ9IjkwMCIgZm9udC1zaXplPSIxMjAiIGZpbGw9IiMwMDAwMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSItNSI+TVROPC90ZXh0Pjwvc3ZnPg==">
+    <link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iI0ZGQ0MwMCIvPjxlbGxpcHNlIGN4PSIyNTYiIGN5PSIyNTYiIHJ4PSIxOTAiIHJ5PSIxMjUiIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzAwNEI4NyIgc3Ryb2tlLXdpZHRoPSIyNSIvPjx0ZXh0IHg9IjI1NiIgeT0iMzAyIiBmb250LWZhbWlseT0nQXJpYWwsIEhlbHZldGljYScgZm9udC1zaXplPSIxMjAiIGZpbGw9IiMwMDAwMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGxldHRlci1zcGFjaW5nPSItNSI+TVROPC90ZXh0Pjwvc3ZnPg==">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.28/jspdf.plugin.autotable.min.js"></script>
+    
+    <style>
+        :root {
+            --mtn-yellow: #ffcc00;
+            --dark-premium: #0b0f19;
+            --dark-card: #1e293b;
+            --light-bg: #f8fafc;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --green-clean: #10b981;
+            --red-clean: #ef4444;
+            --blue-clean: #3b82f6;
+            --purple-clean: #8b5cf6;
+            --border-radius: 20px;
+            --transition-fluid: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--light-bg);
+            color: var(--text-dark);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        header {
+            background-color: var(--dark-premium);
+            color: white;
+            padding: 16px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 4px solid var(--mtn-yellow);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.1);
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-container {
+            width: 46px;
+            height: 34px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(255,204,0,0.3);
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .logo-container svg {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        header h1 {
+            font-size: 1.15rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        header h1 span { color: var(--mtn-yellow); }
+
+        .status-badge {
+            background: rgba(16, 185, 129, 0.15);
+            color: var(--green-clean);
+            border: 1px solid var(--green-clean);
+            font-size: 0.65rem;
+            padding: 4px 10px;
+            border-radius: 30px;
+            font-weight: 800;
+        }
+
+        main {
+            flex: 1;
+            padding: 16px;
+            max-width: 480px;
+            width: 100%;
+            margin: 0 auto 90px auto;
+        }
+
+        .tab-content {
+            display: none;
+            opacity: 0;
+            transform: translateY(8px);
+            transition: var(--transition-fluid);
+        }
+
+        .tab-content.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .balance-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .balance-tile {
+            background: white;
+            padding: 16px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 18px rgba(15, 23, 42, 0.03);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .balance-tile::before {
+            content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%;
+        }
+        .balance-tile.cash::before { background: var(--green-clean); }
+        .balance-tile.momo::before { background: var(--blue-clean); }
+
+        .tile-label { font-size: 0.7rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; margin-bottom: 4px; }
+        .tile-value { font-size: 1.2rem; font-weight: 800; color: var(--dark-premium); }
+
+        .premium-card {
+            background: white;
+            padding: 20px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+            border: 1px solid rgba(226, 232, 240, 0.7);
+            margin-bottom: 20px;
+        }
+
+        .segmented-control {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(50px, 1fr));
+            background: #f1f5f9;
+            padding: 4px;
+            border-radius: 14px;
+            margin-bottom: 20px;
+        }
+
+        .segmented-btn {
+            padding: 12px 6px;
+            border: none;
+            background: none;
+            font-weight: 700;
+            font-size: 0.85rem;
+            border-radius: 10px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: var(--transition-fluid);
+            text-align: center;
+        }
+
+        .segmented-btn.active[data-type="depot"] { background: var(--green-clean); color: white; }
+        .segmented-btn.active[data-type="retrait"] { background: var(--dark-premium); color: white; }
+        .segmented-btn.active[data-type="credit"] { background: var(--blue-clean); color: white; }
+        .segmented-btn.active[data-type="forfait"] { background: var(--purple-clean); color: white; }
+        .segmented-btn.active[data-type="pv-synthese"] { background: var(--dark-premium); color: white; }
+        .segmented-btn.active[data-type="pv-archives"] { background: var(--blue-clean); color: white; }
+
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 0.75rem; font-weight: 700; color: var(--dark-premium); margin-bottom: 6px; text-transform: uppercase; }
+        
+        .form-input {
+            width: 100%; padding: 14px 16px; border: 1.5px solid #e2e8f0; border-radius: 12px;
+            font-size: 1rem; font-weight: 600; background: #f8fafc; transition: var(--transition-fluid);
+            -webkit-appearance: none;
+        }
+        .form-input:focus { border-color: var(--dark-premium); background: white; outline: none; }
+
+        .live-badge {
+            background: #f8fafc; padding: 12px 16px; border-radius: 12px; font-size: 0.9rem;
+            border-left: 4px solid var(--mtn-yellow); font-weight: 700; display: flex; justify-content: space-between; margin-bottom: 20px;
+        }
+
+        .action-btn {
+            width: 100%; padding: 16px; background: var(--dark-premium); color: white; border: none;
+            border-radius: 14px; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.15); cursor: pointer; transition: var(--transition-fluid);
+        }
+        .action-btn:active { transform: scale(0.98); }
+
+        .header-action-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+        }
+
+        .refresh-btn {
+            background: #e2e8f0;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: var(--transition-fluid);
+        }
+        .refresh-btn:active { transform: rotate(180deg); background: #cbd5e1; }
+
+        .premium-profile-card {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white; padding: 24px; border-radius: var(--border-radius);
+            position: relative; overflow: hidden; border-bottom: 5px solid var(--mtn-yellow);
+            box-shadow: 0 10px 30px rgba(15,23,42,0.15); margin-bottom: 20px;
+        }
+        .premium-profile-card::after {
+            content: '👑'; position: absolute; right: -10px; bottom: -10px; font-size: 5rem; opacity: 0.08;
+        }
+        .profile-user-row { display: flex; align-items: center; gap: 16px; }
+        .profile-avatar {
+            width: 60px; height: 60px; background: rgba(255,204,0,0.2); border: 2px solid var(--mtn-yellow);
+            border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 1.6rem;
+        }
+        .profile-info h3 { font-size: 1.3rem; font-weight: 800; letter-spacing: -0.5px; }
+        .profile-info p { font-size: 0.8rem; color: #94a3b8; margin-top: 2px; font-weight: 500; }
+        
+        .profile-pill-container { display: flex; gap: 8px; margin-top: 16px; }
+        .pill-item { font-size: 0.65rem; font-weight: 800; padding: 4px 12px; border-radius: 20px; text-transform: uppercase; border: 1px solid rgba(255,255,255,0.15); background: rgba(255,255,255,0.05); }
+        .pill-item.active { border-color: var(--green-clean); color: #34d399; background: rgba(16,185,129,0.1); }
+
+        .premium-dashboard-grid {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px;
+        }
+        .dash-tile { background: white; padding: 16px; border-radius: 16px; border: 1px solid #e2e8f0; text-align: center; }
+        .dash-label { font-size: 0.65rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; }
+        .dash-value { font-size: 1.15rem; font-weight: 800; margin-top: 4px; color: var(--dark-premium); }
+
+        .signature-footer {
+            background: #0b0f19; color: #ffffff; border-radius: var(--border-radius);
+            padding: 20px; position: relative; border: 1px solid rgba(255,255,255,0.08); overflow: hidden;
+        }
+        .signature-footer::before {
+            content: ''; position: absolute; top:0; left:0; width:100%; height:4px; background: linear-gradient(90deg, var(--mtn-yellow), var(--green-clean));
+        }
+        .sig-row { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 10px; margin-bottom: 12px; }
+        .sig-title { font-size: 0.8rem; font-weight: 900; letter-spacing: 0.5px; text-transform: uppercase; }
+        .sig-title span { color: var(--mtn-yellow); }
+        .sig-badge { font-size: 0.6rem; font-weight: 800; background: rgba(16, 185, 129, 0.15); color: #4ade80; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--green-clean); }
+        .sig-text { font-size: 0.8rem; color: #94a3b8; margin-bottom: 6px; }
+        .sig-text strong { color: #ffffff; }
+
+        .history-item {
+            background: white; padding: 14px; border-radius: 12px; display: flex; justify-content: space-between;
+            align-items: center; box-shadow: 0 2px 8px rgba(0,0,0,0.01); border: 1px solid #f1f5f9; margin-bottom: 10px;
+        }
+        .history-item-left { display: flex; flex-direction: column; }
+        .h-title { font-weight: 700; font-size: 0.95rem; color: var(--dark-premium); }
+        .h-sub { font-size: 0.75rem; color: var(--text-muted); margin-top: 2px; }
+        .history-item-right { text-align: right; }
+        .h-amount { font-weight: 800; font-size: 1.05rem; }
+        .h-comm { font-size: 0.75rem; font-weight: 700; color: var(--green-clean); }
+
+        .report-line { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #f1f5f9; font-size: 0.95rem; }
+        .report-line.total { border-bottom: none; font-weight: 800; font-size: 1.2rem; color: var(--green-clean); background: rgba(16,185,129,0.06); padding: 12px; border-radius: 10px; margin-top: 10px; }
+
+        .archive-item {
+            background: #f8fafc; padding: 14px; border-radius: 12px; border-left: 4px solid var(--blue-clean); margin-bottom: 10px;
+        }
+        .archive-header { display: flex; justify-content: space-between; font-weight: 800; font-size: 0.9rem; margin-bottom: 6px; color: var(--dark-premium); }
+        .archive-body { font-size: 0.8rem; color: var(--text-muted); display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+
+        nav.bottom-navbar {
+            position: fixed; bottom: 0; left: 0; right: 0; background: var(--dark-premium);
+            display: flex; justify-content: space-around; padding: 10px 0 calc(100vw * 0.02 + env(safe-area-inset-bottom));
+            border-top: 1px solid rgba(255,255,255,0.08); z-index: 200; box-shadow: 0 -4px 24px rgba(0,0,0,0.15);
+        }
+        .nav-link {
+            background: none; border: none; color: rgba(255,255,255,0.4); display: flex;
+            flex-direction: column; align-items: center; font-size: 0.65rem; font-weight: 700; cursor: pointer; width: 16%;
+        }
+        .nav-link.active { color: var(--mtn-yellow); }
+        .nav-link-icon { font-size: 1.3rem; margin-bottom: 2px; }
+        
+        .empty-history { text-align: center; color: var(--text-muted); padding: 20px; font-size: 0.9rem; font-weight: 600; }
+        .sub-report-view { display: none; }
+        .sub-report-view.active { display: block; }
+
+        .app-shell-hidden { display: none !important; }
+
+        .auth-gate {
+            position: fixed; inset: 0; z-index: 9999;
+            background: linear-gradient(160deg, #0b0f19 0%, #1e293b 55%, #0b0f19 100%);
+            display: flex; align-items: center; justify-content: center;
+            padding: 20px; overflow-y: auto;
+        }
+        .auth-gate.hidden { display: none; }
+        .auth-card {
+            width: 100%; max-width: 400px; background: white;
+            border-radius: 24px; padding: 28px 24px;
+            box-shadow: 0 24px 60px rgba(0,0,0,0.35);
+            border-top: 5px solid var(--mtn-yellow);
+        }
+        .auth-logo { text-align: center; margin-bottom: 20px; }
+        .auth-logo h2 { font-size: 1.35rem; font-weight: 900; color: var(--dark-premium); }
+        .auth-logo h2 span { color: var(--mtn-yellow); }
+        .auth-logo p { font-size: 0.75rem; color: var(--text-muted); margin-top: 6px; font-weight: 600; }
+        .auth-tabs { display: flex; gap: 6px; margin-bottom: 18px; background: #f1f5f9; padding: 4px; border-radius: 12px; }
+        .auth-tab {
+            flex: 1; padding: 10px; border: none; background: none; border-radius: 9px;
+            font-weight: 700; font-size: 0.8rem; color: var(--text-muted); cursor: pointer;
+        }
+        .auth-tab.active { background: var(--dark-premium); color: white; }
+        .auth-panel { display: none; }
+        .auth-panel.active { display: block; }
+        .auth-hint { font-size: 0.7rem; color: var(--text-muted); margin-top: 14px; text-align: center; line-height: 1.4; }
+        .auth-sync-status {
+            margin-top: 12px; padding: 10px 12px; border-radius: 10px; font-size: 0.72rem;
+            font-weight: 700; text-align: center; background: #f1f5f9; color: var(--text-muted);
+        }
+        .auth-sync-status.online { background: rgba(16,185,129,0.12); color: var(--green-clean); }
+        .auth-sync-status.offline { background: rgba(239,68,68,0.1); color: var(--red-clean); }
+        .client-badge-bar {
+            background: rgba(255,204,0,0.12); border: 1px solid rgba(255,204,0,0.35);
+            padding: 8px 14px; margin: -4px 16px 12px; border-radius: 12px;
+            font-size: 0.7rem; font-weight: 700; color: var(--dark-premium);
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px;
+        }
+        .client-badge-bar strong { color: #004B87; }
+        .logout-btn {
+            background: transparent; border: 1px solid var(--red-clean); color: var(--red-clean);
+            padding: 8px 14px; border-radius: 10px; font-size: 0.75rem; font-weight: 700; cursor: pointer; width: 100%;
+        }
+        .admin-result {
+            margin-top: 12px; padding: 12px; border-radius: 10px; background: #ecfdf5;
+            border: 1px solid var(--green-clean); font-size: 0.8rem; display: none;
+        }
+        .admin-result.visible { display: block !important; }
+        .admin-result .code-display {
+            display: block; margin: 10px 0; padding: 14px; background: #0b0f19; color: var(--mtn-yellow);
+            border-radius: 12px; font-size: 1.35rem; font-weight: 900; letter-spacing: 4px; text-align: center;
+        }
+        .btn-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+        .btn-secondary {
+            flex: 1; min-width: 120px; padding: 12px; border: none; border-radius: 12px;
+            font-weight: 700; font-size: 0.8rem; cursor: pointer; background: #e2e8f0; color: var(--dark-premium);
+        }
+        .btn-loading { opacity: 0.65; pointer-events: none; }
+
+        .code-modal {
+            position: fixed; inset: 0; z-index: 10000; background: rgba(11, 15, 25, 0.92);
+            display: none; align-items: center; justify-content: center; padding: 20px;
+        }
+        .code-modal.open { display: flex; }
+        .code-modal-card {
+            width: 100%; max-width: 420px; background: white; border-radius: 24px; padding: 28px 22px;
+            border-top: 6px solid var(--mtn-yellow); text-align: center;
+        }
+        .code-modal-card h3 { font-size: 1.2rem; margin-bottom: 8px; color: var(--dark-premium); }
+        .code-modal-card .big-code {
+            font-size: 1.75rem; font-weight: 900; letter-spacing: 5px; color: var(--dark-premium);
+            background: #f8fafc; padding: 18px; border-radius: 14px; margin: 16px 0;
+            border: 2px dashed var(--mtn-yellow);
+        }
+        .code-modal-card p { font-size: 0.8rem; color: var(--text-muted); line-height: 1.45; }
+        .prof-code-box {
+            background: #f8fafc; padding: 14px; border-radius: 12px; margin-bottom: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        .prof-code-value {
+            font-size: 1.1rem; font-weight: 800; letter-spacing: 3px; color: var(--dark-premium);
+        }
+    </style>
+</head>
+<body>
+
+    <div id="auth-gate" class="auth-gate">
+        <div class="auth-card">
+            <div class="auth-logo">
+                <h2>MoMo<span>Caisse</span> Cloud</h2>
+                <p>Authentification sécurisée — Accès par code client</p>
+            </div>
+            <div class="auth-tabs">
+                <button type="button" class="auth-tab active" data-auth-tab="login" onclick="basculerAuthTab('login')">Connexion</button>
+                <button type="button" class="auth-tab" data-auth-tab="creer" onclick="basculerAuthTab('creer')">Créer</button>
+                <button type="button" class="auth-tab" data-auth-tab="regen" onclick="basculerAuthTab('regen')">Code</button>
+                <button type="button" class="auth-tab" data-auth-tab="admin" onclick="basculerAuthTab('admin')">Admin</button>
+            </div>
+            <div id="auth-panel-login" class="auth-panel active">
+                <div class="form-group">
+                    <label>Code client *</label>
+                    <input type="text" id="auth-code" class="form-input" placeholder="Ex: ABC23456" autocomplete="off" maxlength="12"
+                        style="letter-spacing:3px;text-transform:uppercase;" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')"
+                        onkeydown="if(event.key==='Enter')executerConnexionClient()">
+                </div>
+                <div class="form-group">
+                    <label>Nom *</label>
+                    <input type="text" id="auth-nom" class="form-input" placeholder="Nom de famille" onkeydown="if(event.key==='Enter')executerConnexionClient()">
+                </div>
+                <div class="form-group">
+                    <label>Prénom *</label>
+                    <input type="text" id="auth-prenom" class="form-input" placeholder="Prénom" onkeydown="if(event.key==='Enter')executerConnexionClient()">
+                </div>
+                <details style="margin-bottom:14px;font-size:0.75rem;">
+                    <summary style="cursor:pointer;color:var(--text-muted);font-weight:700;">Paramètres serveur</summary>
+                    <div class="form-group" style="margin-top:10px;margin-bottom:0;">
+                        <input type="url" id="auth-api-url" class="form-input" placeholder="http://localhost:3847">
+                    </div>
+                </details>
+                <button type="button" id="btn-login" class="action-btn" onclick="executerConnexionClient()">Accéder à mon espace client</button>
+                <p class="auth-hint">Même <strong>nom</strong>, <strong>prénom</strong> et <strong>code</strong> qu'à la création du compte.</p>
+            </div>
+            <div id="auth-panel-creer" class="auth-panel">
+                <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:14px;line-height:1.45;">
+                    Créez votre compte, recevez votre <strong>code unique</strong> et entrez directement dans votre espace de travail.
+                </p>
+                <div class="form-group">
+                    <label>Nom *</label>
+                    <input type="text" id="creer-nom" class="form-input" placeholder="Votre nom">
+                </div>
+                <div class="form-group">
+                    <label>Prénom *</label>
+                    <input type="text" id="creer-prenom" class="form-input" placeholder="Votre prénom">
+                </div>
+                <div class="form-group">
+                    <label>Code personnalisé (min. 6 caractères, vide = auto)</label>
+                    <input type="text" id="creer-code" class="form-input" placeholder="Ex: MONCODE2026" maxlength="12"
+                        style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')">
+                </div>
+                <button type="button" id="btn-creer-compte" class="action-btn" style="background:var(--green-clean);" onclick="executerCreationComptePerso()">Créer mon compte et entrer</button>
+                <div id="creer-result" class="admin-result"></div>
+            </div>
+            <div id="auth-panel-regen" class="auth-panel">
+                <p style="font-size:0.78rem;color:var(--text-muted);margin-bottom:14px;line-height:1.45;">
+                    Générez un <strong>nouveau code</strong> pour votre compte. Votre n° de compte et vos données restent identiques.
+                </p>
+                <div class="form-group">
+                    <label>Nom (identique à l'inscription) *</label>
+                    <input type="text" id="regen-nom" class="form-input" placeholder="Nom de famille">
+                </div>
+                <div class="form-group">
+                    <label>Prénom (identique à l'inscription) *</label>
+                    <input type="text" id="regen-prenom" class="form-input" placeholder="Prénom">
+                </div>
+                <div class="form-group">
+                    <label>Ancien code client *</label>
+                    <input type="text" id="regen-code-ancien" class="form-input" placeholder="Code actuel" maxlength="12"
+                        style="letter-spacing:3px;text-transform:uppercase;" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')">
+                </div>
+                <div class="form-group">
+                    <label>Nouveau code souhaité (vide = auto)</label>
+                    <input type="text" id="regen-code-nouveau" class="form-input" placeholder="Auto" maxlength="12"
+                        style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')">
+                </div>
+                <button type="button" id="btn-regen-hors" class="action-btn" style="background:var(--purple-clean);" onclick="executerRegenerationCodeHorsLigne()">Régénérer mon code unique</button>
+                <div id="regen-result" class="admin-result"></div>
+                <p class="auth-hint">Après régénération : connectez-vous avec le <strong>nouveau code</strong>, le même nom et le même prénom.</p>
+            </div>
+            <div id="auth-panel-admin" class="auth-panel">
+                <div class="form-group">
+                    <label>Clé administrateur</label>
+                    <input type="password" id="admin-secret" class="form-input" placeholder="Clé secrète serveur">
+                </div>
+                <div class="form-group">
+                    <label>Nom du nouveau client</label>
+                    <input type="text" id="admin-nom" class="form-input" placeholder="SOKADJO">
+                </div>
+                <div class="form-group">
+                    <label>Prénom</label>
+                    <input type="text" id="admin-prenom" class="form-input" placeholder="Jean-Michel">
+                </div>
+                <div class="form-group">
+                    <label>Code personnalisé (min. 6 car., vide = auto)</label>
+                    <input type="text" id="admin-code-custom" class="form-input" placeholder="Auto" maxlength="12"
+                        style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')">
+                </div>
+                <button type="button" id="btn-admin-creer" class="action-btn" style="background:var(--blue-clean);" onclick="executerCreationClientAdmin()">Créer et ouvrir l'espace client</button>
+                <div id="admin-create-result" class="admin-result"></div>
+            </div>
+            <div id="auth-sync-status" class="auth-sync-status">Vérification du serveur…</div>
+        </div>
+    </div>
+
+    <div id="code-modal" class="code-modal" role="dialog" aria-modal="true">
+        <div class="code-modal-card">
+            <h3>🔑 Votre code d'accès</h3>
+            <p id="code-modal-subtitle">Conservez ce code — une copie reste dans votre profil.</p>
+            <div class="big-code" id="code-modal-value">--------</div>
+            <p id="code-modal-compte"></p>
+            <div class="btn-row">
+                <button type="button" class="btn-secondary" onclick="copierCodeModal()">📋 Copier le code</button>
+                <button type="button" class="action-btn" style="flex:1;min-width:140px;" id="code-modal-enter-btn" onclick="fermerModalEtEntrer()">Entrer dans mon espace</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="app-shell" class="app-shell-hidden">
+
+    <div class="client-badge-bar" id="client-badge-bar">
+        <span>Compte : <strong id="badge-numero-compte">—</strong></span>
+        <span id="badge-client-nom">—</span>
+        <span id="sync-indicator" style="font-size:0.65rem;">☁️ …</span>
+    </div>
+
+    <header>
+        <div class="header-left">
+            <div class="logo-container">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 70">
+                    <rect width="100" height="70" fill="#FFCC00" rx="6"/>
+                    <ellipse cx="50" cy="35" rx="38" ry="25" fill="none" stroke="#004B87" stroke-width="5"/>
+                    <text x="50" y="44" font-family="'Helvetica Neue', Arial, sans-serif" font-weight="900" font-size="24" fill="#000000" text-anchor="middle" letter-spacing="-1">MTN</text>
+                </svg>
+            </div>
+            <h1>MoMo<span>Caisse</span> Pro</h1>
+        </div>
+        <div class="status-badge">PWA CLOUD</div>
+    </header>
+
+    <main>
+        <div class="balance-grid">
+            <div class="balance-tile cash">
+                <div class="tile-label">Espèces Tiroir</div>
+                <div class="tile-value" id="box-cash">500 000 F</div>
+            </div>
+            <div class="balance-tile momo">
+                <div class="tile-label">Compte MoMo</div>
+                <div class="tile-value" id="box-momo">500 000 F</div>
+            </div>
+        </div>
+
+        <section id="tab-caisse" class="tab-content active">
+            <div class="premium-card">
+                <div class="segmented-control">
+                    <button class="segmented-btn active" data-type="depot" onclick="changeCaisseMode('depot')">DÉPÔT</button>
+                    <button class="segmented-btn" data-type="retrait" onclick="changeCaisseMode('retrait')">RETRAIT</button>
+                </div>
+                <div class="form-group">
+                    <label>Montant Courant (FCFA)</label>
+                    <input type="number" id="caisse-input-montant" class="form-input" placeholder="Ex: 50000" oninput="calculerCaisseFrais()">
+                </div>
+                <div class="form-group">
+                    <label>Numéro de Téléphone Client</label>
+                    <input type="tel" id="caisse-input-phone" class="form-input" placeholder="Ex: 61000000">
+                </div>
+                <div class="live-badge">
+                    <span style="color:var(--text-muted);">Marge Commission Agent :</span>
+                    <span id="live-caisse-commission" style="color:var(--green-clean)">0 F CFA</span>
+                </div>
+                <button class="action-btn" onclick="soumettreCaisseOperation()">Valider l'opération</button>
+            </div>
+        </section>
+
+        <section id="tab-recharge" class="tab-content">
+            <div class="premium-card">
+                <div class="segmented-control">
+                    <button class="segmented-btn active" data-type="credit" onclick="changeRechargeMode('credit')">CRÉDIT GSM</button>
+                    <button class="segmented-btn" data-type="forfait" onclick="changeRechargeMode('forfait')">FORFAIT DATA</button>
+                </div>
+                <div class="form-group">
+                    <label>Montant Facturé (FCFA)</label>
+                    <input type="number" id="recharge-input-montant" class="form-input" placeholder="Ex: 2000" oninput="calculerRechargeFrais()">
+                </div>
+                <div class="form-group">
+                    <label>Bénéficiaire MTN</label>
+                    <input type="tel" id="recharge-input-phone" class="form-input" placeholder="Ex: 97000000">
+                </div>
+                <div class="live-badge">
+                    <span style="color:var(--text-muted);">Gain Immédiat Sec (5%) :</span>
+                    <span id="live-recharge-commission" style="color:var(--blue-clean)">0 F CFA</span>
+                </div>
+                <button class="action-btn" id="recharge-submit-button" style="background:var(--blue-clean);" onclick="soumettreRechargeOperation()">Distribuer la valeur</button>
+            </div>
+        </section>
+
+        <section id="tab-coffre" class="tab-content">
+            <div class="premium-card">
+                <div style="font-weight:800; font-size:1rem; margin-bottom:14px; color:var(--dark-premium);">💼 Coffre de Sécurisation</div>
+                <div class="form-group">
+                    <label>Définir Nouveau Solde Espèces</label>
+                    <input type="number" id="ajust-input-cash" class="form-input" placeholder="Laisser vide pour ne pas modifier">
+                </div>
+                <div class="form-group">
+                    <label>Définir Nouveau Solde Électronique</label>
+                    <input type="number" id="ajust-input-momo" class="form-input" placeholder="Laisser vide pour ne pas modifier">
+                </div>
+                <button class="action-btn" onclick="ajusterSoldesPrincipaux()">Sauvegarder les Équilibres</button>
+            </div>
+        </section>
+
+        <section id="tab-journal" class="tab-content">
+            <div class="premium-card">
+                <div class="header-action-row">
+                    <div style="font-weight:800; font-size:1rem; color:var(--dark-premium);">🗓️ Saisies Courantes de la Session</div>
+                    <button class="refresh-btn" onclick="declencherActualisationManuelle()" title="Actualiser les flux">🔄</button>
+                </div>
+                <div id="journal-render-area"></div>
+            </div>
+        </section>
+
+        <section id="tab-rapports" class="tab-content">
+            <div class="premium-card">
+                <div class="header-action-row">
+                    <div class="segmented-control" style="margin-bottom: 0; width: 85%;">
+                        <button class="segmented-btn active" data-type="pv-synthese" onclick="changerSousOngletRapport('pv-synthese')">SYNTHÈSE</button>
+                        <button class="segmented-btn" data-type="pv-archives" onclick="changerSousOngletRapport('pv-archives')">ARCHIVES PLURIANNUELLES</button>
+                    </div>
+                    <button class="refresh-btn" onclick="declencherActualisationManuelle()" title="Synchroniser l'historique">🔄</button>
+                </div>
+
+                <!-- SOUS-ONGLET 1 : SYNTHÈSE DU JOUR -->
+                <div id="sub-view-pv-synthese" class="sub-report-view active">
+                    <div style="font-weight:800; font-size:0.9rem; margin: 15px 0 10px 0; color:var(--dark-premium);">📋 PV Synthétique Journalier</div>
+                    <div>
+                        <div class="report-line"><span>Total Flux Dépôts :</span><span id="rep-v-depot" style="font-weight:700;">0 F</span></div>
+                        <div class="report-line"><span>Total Flux Retraits :</span><span id="rep-v-retrait" style="font-weight:700;">0 F</span></div>
+                        <div class="report-line"><span>Ventes Crédit GSM :</span><span id="rep-v-credit" style="font-weight:700;">0 F</span></div>
+                        <div class="report-line"><span>Ventes Forfaits Data :</span><span id="rep-v-forfait" style="font-weight:700;">0 F</span></div>
+                        <div class="report-line total"><span>Commissions Totales :</span><span id="rep-v-comm">0 F CFA</span></div>
+                    </div>
+                    <button class="action-btn" style="background:var(--blue-clean); margin-top:20px;" onclick="executerGenerationPDFPremium()">Télécharger le PV Officiel (PDF)</button>
+                    <button class="action-btn" style="background:var(--red-clean); margin-top:10px;" onclick="reinitialiserCompteursDuJour()">Clôturer la session</button>
+                </div>
+
+                <!-- SOUS-ONGLET 2 : ARCHIVES INALTÉRABLES -->
+                <div id="sub-view-pv-archives" class="sub-report-view">
+                    <div style="font-weight:800; font-size:0.9rem; margin: 15px 0 10px 0; color:var(--dark-premium);">🛡️ Registre Historique Inaltérable (IndexedDB)</div>
+                    <p style="font-size: 0.75rem; color: var(--text-muted); margin-bottom: 12px;">Ces clôtures sont gravées dans la mémoire locale sécurisée de l'appareil et restent disponibles au fil des années.</p>
+                    <div id="archives-render-area"></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tab-profil" class="tab-content">
+            <div class="premium-profile-card">
+                <div class="profile-user-row">
+                    <div class="profile-avatar">👤</div>
+                    <div class="profile-info">
+                        <h3 id="prof-lbl-boutique">Elite Cabine</h3>
+                        <p id="prof-lbl-gerant">Partenaire Commercial Agréé</p>
+                    </div>
+                </div>
+                <div class="profile-pill-container">
+                    <div class="pill-item active">Réseau MTN Bénin</div>
+                    <div class="pill-item">Licence Active</div>
+                </div>
+            </div>
+
+            <div class="premium-dashboard-grid">
+                <div class="dash-tile">
+                    <div class="dash-label">Opérations Jour</div>
+                    <div class="dash-value" id="prof-dash-count">0</div>
+                </div>
+                <div class="dash-tile">
+                    <div class="dash-label">Bénéfice Net Cash</div>
+                    <div class="dash-value" id="prof-dash-comm" style="color:var(--green-clean);">0 F</div>
+                </div>
+            </div>
+
+            <div class="premium-card">
+                <div style="font-weight:800; font-size:1rem; margin-bottom:14px; color:var(--dark-premium);">🔐 Session & Synchronisation Cloud</div>
+                <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:12px;">
+                    Compte actif : <strong id="prof-numero-compte">—</strong><br>
+                    Dernière sync : <span id="prof-last-sync">—</span>
+                </p>
+                <div class="prof-code-box">
+                    <div style="font-size:0.7rem;font-weight:700;color:var(--text-muted);text-transform:uppercase;margin-bottom:6px;">Copie de votre code (serveur)</div>
+                    <div class="prof-code-value" id="prof-code-value">••••••••</div>
+                    <div class="btn-row" style="margin-top:10px;">
+                        <button type="button" class="btn-secondary" onclick="chargerCodeProfil(true)">Afficher</button>
+                        <button type="button" class="btn-secondary" onclick="copierCodeProfil()">Copier</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Nouveau code personnalisé (vide = auto)</label>
+                    <input type="text" id="prof-regen-custom" class="form-input" placeholder="Auto" maxlength="12"
+                        style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase().replace(/[^A-Z0-9]/g,'')">
+                </div>
+                <button type="button" id="btn-regen-profil" class="action-btn" style="background:var(--purple-clean); margin-bottom:10px;" onclick="executerRegenerationCodeConnecte()">Régénérer mon code d'accès</button>
+                <div id="prof-regen-result" class="admin-result"></div>
+                <button class="logout-btn" onclick="deconnecterClient()">Se déconnecter (changer de code client)</button>
+            </div>
+
+            <div class="premium-card">
+                <div style="font-weight:800; font-size:1rem; margin-bottom:14px; color:var(--dark-premium);">⚙️ Personnalisation de l'Imprimable</div>
+                <div class="form-group">
+                    <label>Nom du Point de Vente / Agence</label>
+                    <input type="text" id="setup-input-boutique" class="form-input" placeholder="Ex: Elite Cabine">
+                </div>
+                <div class="form-group">
+                    <label>Nom complet du Gérant</label>
+                    <input type="text" id="setup-input-gerant" class="form-input" placeholder="Ex: Jean-Michel SOKADJO">
+                </div>
+                <button class="action-btn" onclick="sauvegarderProfilConfiguration()">Appliquer les Identifiants</button>
+            </div>
+
+            <div class="signature-footer">
+                <div class="sig-row">
+                    <div class="sig-title">MoMo<span>Caisse</span> Elite OS</div>
+                    <div class="sig-badge">ÉDITION OFFICIELLE</div>
+                </div>
+                <div class="sig-text">Concepteur : <strong>SOKADJO Jean-Michel</strong></div>
+                <div class="sig-text">Architecture : <strong style="color:var(--mtn-yellow);">Premium Fintech Mobile Development</strong></div>
+                <div class="sig-text">Assistance Réseau Bénin : <strong>+229 0197744632</strong></div>
+                <div style="text-align:center; margin-top:14px; font-size:0.65rem; color:#64748b; font-weight:700; letter-spacing:0.5px; text-transform:uppercase;">
+                    Tous Droits Réservés © 2026
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <nav class="bottom-navbar">
+        <button class="nav-link active" onclick="basculerVersOnglet('tab-caisse', this)">
+            <div class="nav-link-icon">💸</div><span>Caisse</span>
+        </button>
+        <button class="nav-link" onclick="basculerVersOnglet('tab-recharge', this)">
+            <div class="nav-link-icon">⚡</div><span>Recharge</span>
+        </button>
+        <button class="nav-link" onclick="basculerVersOnglet('tab-coffre', this)">
+            <div class="nav-link-icon">💼</div><span>Coffre</span>
+        </button>
+        <button class="nav-link" onclick="basculerVersOnglet('tab-journal', this)">
+            <div class="nav-link-icon">🗓</div><span>Journal</span>
+        </button>
+        <button class="nav-link" onclick="basculerVersOnglet('tab-rapports', this)">
+            <div class="nav-link-icon">📋</div><span>Rapport</span>
+        </button>
+        <button class="nav-link" onclick="basculerVersOnglet('tab-profil', this)">
+            <div class="nav-link-icon">👤</div><span>Profil</span>
+        </button>
+    </nav>
+
+    </div><!-- /app-shell -->
+
+    <script>
+        const DEFAULT_API_BASE = (() => {
+            if (location.protocol === 'file:') return 'http://localhost:3847';
+            if (location.port === '3847') return location.origin;
+            if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') {
+                return `${location.protocol}//${location.hostname}:3847`;
+            }
+            return location.origin;
+        })();
+
+        let sessionClient = null;
+        let authToken = null;
+        let codeModalPending = null;
+        let profCodeVisible = null;
+        let pendingConnectData = null;
+        let syncVersion = 0;
+        let lastSyncAt = null;
+        let syncPushTimer = null;
+        let idbStoreName = 'clotures';
+
+        let state = {
+            caisseMode: 'depot',
+            rechargeMode: 'credit',
+            soldeEspece: 500000,
+            soldeMomo: 500000,
+            boutique: "Elite Cabine",
+            gerant: "Jean-Michel SOKADJO",
+            commissionsCumulees: 0,
+            stats: { volDepot: 0, volRetrait: 0, volCredit: 0, volForfait: 0 },
+            historique: []
+        };
+
+        let db = null;
+
+        function getApiBase() {
+            const saved = localStorage.getItem('momocaisse_api_base');
+            const input = document.getElementById('auth-api-url');
+            if (input && input.value.trim()) return input.value.trim().replace(/\/$/, '');
+            return saved || DEFAULT_API_BASE;
+        }
+
+        function setApiBase(url) {
+            localStorage.setItem('momocaisse_api_base', url.replace(/\/$/, ''));
+        }
+
+        function getStorageKey() {
+            return `momocaisse_v5_${sessionClient?.id || 'anon'}`;
+        }
+
+        function getIdbName() {
+            return `MoMoCaisseArchivesDB_${sessionClient?.id || 0}`;
+        }
+
+        async function apiFetch(path, options = {}) {
+            const base = getApiBase();
+            const headers = { 'Content-Type': 'application/json', ...(options.headers || {}) };
+            if (authToken) headers.Authorization = `Bearer ${authToken}`;
+            let res;
+            try {
+                res = await fetch(`${base}/api/v1${path}`, { ...options, headers });
+            } catch {
+                throw new Error('Serveur inaccessible. Lancez "npm start" dans le dossier server, puis ouvrez http://localhost:3847');
+            }
+            const data = await res.json().catch(() => ({}));
+            if (!res.ok) throw new Error(data.error || `Erreur HTTP ${res.status}`);
+            return data;
+        }
+
+        function setBoutonChargement(id, charge, labelDefaut) {
+            const btn = document.getElementById(id);
+            if (!btn) return;
+            btn.classList.toggle('btn-loading', charge);
+            btn.disabled = charge;
+            if (!charge && labelDefaut) btn.textContent = labelDefaut;
+        }
+
+        function sauvegarderCodeLocal(clientId, code) {
+            if (!clientId || !code) return;
+            localStorage.setItem(`momocaisse_code_${clientId}`, code);
+        }
+
+        function ouvrirModalCode(data, options = {}) {
+            const code = data.code_client;
+            if (!code) return;
+            codeModalPending = { data, autoEnter: !!options.autoEnter };
+            document.getElementById('code-modal-value').textContent = code;
+            document.getElementById('code-modal-compte').textContent =
+                `${data.client.prenom} ${data.client.nom} — ${data.client.numero_compte}`;
+            document.getElementById('code-modal-subtitle').textContent =
+                data.message || 'Une copie est conservée dans votre profil.';
+            document.getElementById('code-modal').classList.add('open');
+            if (options.autoEnter) {
+                setTimeout(() => fermerModalEtEntrer(), options.autoEnterDelay || 1800);
+            }
+        }
+
+        function fermerModalCode() {
+            document.getElementById('code-modal').classList.remove('open');
+        }
+
+        async function copierCodeModal() {
+            const code = document.getElementById('code-modal-value').textContent;
+            try {
+                await navigator.clipboard.writeText(code);
+                alert('Code copié dans le presse-papiers.');
+            } catch {
+                prompt('Copiez votre code :', code);
+            }
+        }
+
+        async function fermerModalEtEntrer() {
+            if (!codeModalPending) return;
+            const { data } = codeModalPending;
+            fermerModalCode();
+            await connecterSession(data, true);
+            codeModalPending = null;
+        }
+
+        async function connecterSession(data, dejaAfficheApp) {
+            authToken = data.token;
+            sessionClient = data.client;
+            sessionStorage.setItem('momocaisse_token', authToken);
+            sessionStorage.setItem('momocaisse_client', JSON.stringify(sessionClient));
+            if (data.code_client) sauvegarderCodeLocal(sessionClient.id, data.code_client);
+            if (!dejaAfficheApp) await ouvrirEspaceClient();
+            else {
+                afficherApplication();
+                await chargerEtFusionnerDonnees();
+                synchroniserInterfaceGraphique();
+                await chargerCodeProfil(false);
+            }
+        }
+
+        function afficherResultatCode(containerId, data) {
+            pendingConnectData = data;
+            const box = document.getElementById(containerId);
+            if (!box) return;
+            box.classList.add('visible');
+            box.style.display = 'block';
+            box.innerHTML = `
+                <strong>${data.message || 'Opération réussie'}</strong><br>
+                Compte : <strong>${data.client.numero_compte}</strong><br>
+                <span class="code-display">${data.code_client}</span>
+                <div class="btn-row">
+                    <button type="button" class="btn-secondary" onclick="copierTexte('${data.code_client}')">Copier</button>
+                    <button type="button" class="action-btn" style="flex:1" onclick="entrerDepuisResultat()">Entrer maintenant</button>
+                </div>`;
+        }
+
+        async function copierTexte(texte) {
+            try {
+                await navigator.clipboard.writeText(texte);
+                alert('Code copié.');
+            } catch {
+                prompt('Copiez :', texte);
+            }
+        }
+
+        async function entrerDepuisResultat() {
+            if (!pendingConnectData) return;
+            fermerModalCode();
+            await connecterSession(pendingConnectData, false);
+            pendingConnectData = null;
+        }
+
+        function basculerAuthTab(tab) {
+            document.querySelectorAll('.auth-tab').forEach(t => t.classList.toggle('active', t.dataset.authTab === tab));
+            document.querySelectorAll('.auth-panel').forEach(p => p.classList.remove('active'));
+            document.getElementById(`auth-panel-${tab}`).classList.add('active');
+        }
+
+        async function verifierSanteServeur() {
+            const el = document.getElementById('auth-sync-status');
+            try {
+                await apiFetch('/health');
+                el.className = 'auth-sync-status online';
+                el.textContent = '☁️ Serveur connecté — synchronisation active';
+                return true;
+            } catch {
+                el.className = 'auth-sync-status offline';
+                el.textContent = '⚠️ Serveur hors ligne — mode local uniquement (sync différée)';
+                return false;
+            }
+        }
+
+        async function executerConnexionClient() {
+            const code = document.getElementById('auth-code').value.trim().toUpperCase();
+            const nom = document.getElementById('auth-nom').value.trim();
+            const prenom = document.getElementById('auth-prenom').value.trim();
+            const apiUrl = document.getElementById('auth-api-url')?.value?.trim();
+
+            if (!code || code.length < 4) { alert('Entrez un code client valide (min. 4 caractères).'); return; }
+            if (!nom || !prenom) { alert('Nom et prénom obligatoires pour valider votre identité.'); return; }
+            if (apiUrl) setApiBase(apiUrl);
+
+            setBoutonChargement('btn-login', true);
+            try {
+                const data = await apiFetch('/auth/login', {
+                    method: 'POST',
+                    body: JSON.stringify({ code_client: code, nom, prenom })
+                });
+                if (data.code_client) sauvegarderCodeLocal(data.client.id, data.code_client);
+                await connecterSession(data, false);
+            } catch (e) {
+                alert(e.message || 'Connexion impossible.');
+            } finally {
+                setBoutonChargement('btn-login', false, 'Accéder à mon espace client');
+            }
+        }
+
+        async function executerCreationComptePerso() {
+            const nom = document.getElementById('creer-nom').value.trim();
+            const prenom = document.getElementById('creer-prenom').value.trim();
+            const codeCustom = document.getElementById('creer-code').value.trim().toUpperCase();
+            const apiUrl = document.getElementById('auth-api-url')?.value?.trim();
+            if (apiUrl) setApiBase(apiUrl);
+
+            if (!nom || !prenom) { alert('Nom et prénom obligatoires.'); return; }
+            if (codeCustom && codeCustom.length < 6) { alert('Code personnalisé : minimum 6 caractères.'); return; }
+
+            setBoutonChargement('btn-creer-compte', true);
+            try {
+                const data = await apiFetch('/auth/register', {
+                    method: 'POST',
+                    body: JSON.stringify({ nom, prenom, code_client: codeCustom || undefined })
+                });
+                ouvrirModalCode(data, { autoEnter: true, autoEnterDelay: 2500 });
+            } catch (e) {
+                alert(e.message);
+            } finally {
+                setBoutonChargement('btn-creer-compte', false, 'Créer mon compte et entrer');
+            }
+        }
+
+        async function executerRegenerationCodeConnecte() {
+            if (!authToken) return;
+            const codeCustom = document.getElementById('prof-regen-custom').value.trim().toUpperCase();
+            if (codeCustom && codeCustom.length < 6) { alert('Code personnalisé : minimum 6 caractères.'); return; }
+            if (!confirm('Régénérer votre code ? L\'ancien code sera invalidé. Une copie reste dans votre profil.')) return;
+
+            setBoutonChargement('btn-regen-profil', true);
+            try {
+                const data = await apiFetch('/auth/regenerate-code', {
+                    method: 'POST',
+                    body: JSON.stringify({ code_client: codeCustom || undefined })
+                });
+                sauvegarderCodeLocal(data.client.id, data.code_client);
+                profCodeVisible = data.code_client;
+                document.getElementById('prof-code-value').textContent = data.code_client;
+                afficherResultatCode('prof-regen-result', data);
+                ouvrirModalCode(data, { autoEnter: false });
+            } catch (e) {
+                alert(e.message || 'Régénération impossible.');
+            } finally {
+                setBoutonChargement('btn-regen-profil', false, 'Régénérer mon code d\'accès');
+            }
+        }
+
+        async function executerRegenerationCodeHorsLigne() {
+            const nom = document.getElementById('regen-nom').value.trim();
+            const prenom = document.getElementById('regen-prenom').value.trim();
+            const codeAncien = document.getElementById('regen-code-ancien').value.trim().toUpperCase();
+            const codeNouveau = document.getElementById('regen-code-nouveau').value.trim().toUpperCase();
+            const apiUrl = document.getElementById('auth-api-url')?.value?.trim();
+            if (apiUrl) setApiBase(apiUrl);
+
+            if (!nom || !prenom || !codeAncien) { alert('Nom, prénom et ancien code obligatoires.'); return; }
+            if (codeNouveau && codeNouveau.length < 6) { alert('Nouveau code : minimum 6 caractères.'); return; }
+            if (!confirm('Confirmer la régénération ?')) return;
+
+            setBoutonChargement('btn-regen-hors', true);
+            try {
+                const data = await apiFetch('/auth/regenerate-code-recovery', {
+                    method: 'POST',
+                    body: JSON.stringify({ nom, prenom, code_ancien: codeAncien, code_client: codeNouveau || undefined })
+                });
+                document.getElementById('auth-nom').value = nom;
+                document.getElementById('auth-prenom').value = prenom;
+                document.getElementById('auth-code').value = data.code_client;
+                afficherResultatCode('regen-result', data);
+                ouvrirModalCode(data, { autoEnter: false });
+            } catch (e) {
+                alert(e.message);
+            } finally {
+                setBoutonChargement('btn-regen-hors', false, 'Régénérer mon code unique');
+            }
+        }
+
+        async function executerCreationClientAdmin() {
+            const secret = document.getElementById('admin-secret').value;
+            const nom = document.getElementById('admin-nom').value.trim();
+            const prenom = document.getElementById('admin-prenom').value.trim();
+            const codeCustom = document.getElementById('admin-code-custom').value.trim().toUpperCase();
+            const apiUrl = document.getElementById('auth-api-url')?.value?.trim();
+            if (apiUrl) setApiBase(apiUrl);
+
+            if (!secret || !nom || !prenom) { alert('Clé admin, nom et prénom requis.'); return; }
+            if (codeCustom && codeCustom.length < 6) { alert('Code personnalisé : minimum 6 caractères.'); return; }
+
+            setBoutonChargement('btn-admin-creer', true);
+            try {
+                const base = getApiBase();
+                const res = await fetch(`${base}/api/v1/admin/clients`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json', 'X-Admin-Secret': secret },
+                    body: JSON.stringify({ nom, prenom, code_client: codeCustom || undefined })
+                });
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || 'Échec création');
+                afficherResultatCode('admin-create-result', data);
+                ouvrirModalCode(data, { autoEnter: true, autoEnterDelay: 3000 });
+            } catch (e) {
+                alert(e.message);
+            } finally {
+                setBoutonChargement('btn-admin-creer', false, 'Créer et ouvrir l\'espace client');
+            }
+        }
+
+        async function chargerCodeProfil(afficher) {
+            const el = document.getElementById('prof-code-value');
+            if (!authToken) return;
+            try {
+                const data = await apiFetch('/me/last-code');
+                if (data.code_client) {
+                    profCodeVisible = data.code_client;
+                    sauvegarderCodeLocal(sessionClient.id, data.code_client);
+                    el.textContent = afficher ? data.code_client : '••••••••';
+                    if (afficher) return;
+                }
+            } catch (e) {
+                const local = localStorage.getItem(`momocaisse_code_${sessionClient?.id}`);
+                if (local) {
+                    profCodeVisible = local;
+                    el.textContent = afficher ? local : '••••••••';
+                    return;
+                }
+            }
+            el.textContent = afficher ? 'Non disponible' : '••••••••';
+        }
+
+        async function copierCodeProfil() {
+            if (!profCodeVisible) await chargerCodeProfil(true);
+            if (!profCodeVisible) { alert('Aucun code enregistré.'); return; }
+            try {
+                await navigator.clipboard.writeText(profCodeVisible);
+                alert('Code copié.');
+            } catch {
+                prompt('Copiez :', profCodeVisible);
+            }
+        }
+
+        function afficherApplication() {
+            document.getElementById('auth-gate').classList.add('hidden');
+            document.getElementById('app-shell').classList.remove('app-shell-hidden');
+            document.getElementById('badge-numero-compte').textContent = sessionClient.numero_compte;
+            document.getElementById('badge-client-nom').textContent = sessionClient.label;
+            document.getElementById('prof-numero-compte').textContent = sessionClient.numero_compte;
+        }
+
+        function deconnecterClient(silencieux) {
+            if (!silencieux && !confirm('Se déconnecter ? Vos données restent sur le serveur liées à votre code.')) return;
+            sessionStorage.removeItem('momocaisse_token');
+            sessionStorage.removeItem('momocaisse_client');
+            authToken = null;
+            sessionClient = null;
+            if (db) { db.close(); db = null; }
+            document.getElementById('app-shell').classList.add('app-shell-hidden');
+            document.getElementById('auth-gate').classList.remove('hidden');
+            document.getElementById('auth-code').value = '';
+        }
+
+        async function ouvrirEspaceClient() {
+            afficherApplication();
+            await initIndexedDBPerpetuel();
+            await chargerEtFusionnerDonnees();
+            synchroniserInterfaceGraphique();
+            mettreAJourIndicateurSync('Synchronisé');
+            await chargerCodeProfil(false);
+            const navCaisse = document.querySelector('.bottom-navbar .nav-link');
+            if (navCaisse) basculerVersOnglet('tab-caisse', navCaisse);
+        }
+
+        async function chargerEtFusionnerDonnees() {
+            const localRaw = localStorage.getItem(getStorageKey());
+            if (localRaw) {
+                try { state = { ...state, ...JSON.parse(localRaw) }; } catch (e) {}
+            }
+
+            try {
+                const remote = await apiFetch('/sync/snapshot');
+                if (remote.state) {
+                    if (!localRaw || (remote.version || 0) >= syncVersion) {
+                        state = { ...state, ...remote.state };
+                        syncVersion = remote.version;
+                        lastSyncAt = remote.updated_at;
+                        persisterDonneesLocal();
+                    } else {
+                        await pousserSnapshotServeur();
+                    }
+                }
+                const archRemote = await apiFetch('/sync/archives');
+                if (archRemote.archives?.length) {
+                    for (const arch of archRemote.archives) {
+                        await archiverSessionDansIndexedDB(arch, true);
+                    }
+                }
+                const localArchives = await extraireArchivesIndexedDB();
+                if (localArchives.length) {
+                    await apiFetch('/sync/archives/bulk', {
+                        method: 'POST',
+                        body: JSON.stringify({ archives: localArchives })
+                    });
+                }
+            } catch (e) {
+                console.warn('Sync pull:', e.message);
+                mettreAJourIndicateurSync('Hors ligne');
+            }
+        }
+
+        function persisterDonneesLocal() {
+            localStorage.setItem(getStorageKey(), JSON.stringify(state));
+        }
+
+        function planifierSyncServeur() {
+            clearTimeout(syncPushTimer);
+            syncPushTimer = setTimeout(pousserSnapshotServeur, 1200);
+        }
+
+        async function pousserSnapshotServeur() {
+            if (!authToken) return;
+            try {
+                const result = await apiFetch('/sync/snapshot', {
+                    method: 'PUT',
+                    body: JSON.stringify({ state, version: syncVersion })
+                });
+                if (result.conflict && result.state) {
+                    state = { ...state, ...result.state };
+                    syncVersion = result.version;
+                    persisterDonneesLocal();
+                    synchroniserInterfaceGraphique();
+                } else if (result.version) {
+                    syncVersion = result.version;
+                }
+                lastSyncAt = result.updated_at || new Date().toISOString();
+                document.getElementById('prof-last-sync').textContent = new Date(lastSyncAt).toLocaleString('fr-FR');
+                mettreAJourIndicateurSync('Cloud OK');
+            } catch (e) {
+                mettreAJourIndicateurSync('Sync en attente');
+            }
+        }
+
+        function mettreAJourIndicateurSync(texte) {
+            const el = document.getElementById('sync-indicator');
+            if (el) el.textContent = `☁️ ${texte}`;
+        }
+
+        function initIndexedDBPerpetuel() {
+            return new Promise((resolve, reject) => {
+                const request = indexedDB.open(getIdbName(), 1);
+                request.onupgradeneeded = function(e) {
+                    const database = e.target.result;
+                    if (!database.objectStoreNames.contains(idbStoreName)) {
+                        database.createObjectStore(idbStoreName, { keyPath: 'timestamp' });
+                    }
+                };
+                request.onsuccess = function(e) {
+                    db = e.target.result;
+                    resolve();
+                };
+                request.onerror = function() {
+                    console.error('IndexedDB erreur');
+                    reject();
+                };
+            });
+        }
+
+        async function archiverSessionDansIndexedDB(archiveData, silent) {
+            if (!db) return;
+            const tx = db.transaction([idbStoreName], 'readwrite');
+            tx.objectStore(idbStoreName).put(archiveData);
+            if (authToken && !silent) {
+                try {
+                    await apiFetch('/sync/archives', { method: 'POST', body: JSON.stringify({ archive: archiveData }) });
+                } catch (e) { console.warn('Archive cloud:', e.message); }
+            }
+        }
+
+        function extraireArchivesIndexedDB() {
+            return new Promise((resolve) => {
+                if (!db) return resolve([]);
+                const tx = db.transaction([idbStoreName], 'readonly');
+                const req = tx.objectStore(idbStoreName).getAll();
+                req.onsuccess = function() {
+                    resolve(req.result.sort((a, b) => b.timestamp - a.timestamp));
+                };
+                req.onerror = () => resolve([]);
+            });
+        }
+
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js')
+                    .then(reg => console.log('Service Worker actif.', reg.scope))
+                    .catch(err => console.error('Erreur sw:', err));
+            });
+        }
+
+        function formaterNombre(num) {
+            return Number(num).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " F CFA";
+        }
+
+        function extraireGrilleRetrait(montant) {
+            if (montant <= 0) return 0;
+            if (montant <= 500) return 50;
+            if (montant <= 5000) return 125;
+            if (montant <= 10000) return 225;
+            if (montant <= 20000) return 375;
+            if (montant <= 50000) return 700;
+            if (montant <= 100000) return 1000;
+            if (montant <= 200000) return 2000;
+            if (montant <= 300000) return 3000;
+            if (montant <= 500000) return 3500;
+            if (montant <= 750000) return 5000;
+            if (montant <= 1000000) return 6000;
+            if (montant <= 1500000) return 8000;
+            if (montant <= 2000000) return 9900;
+            return Math.round(montant * 0.005);
+        }
+
+        async function initialiserApplication() {
+            const apiInput = document.getElementById('auth-api-url');
+            if (apiInput) apiInput.value = getApiBase();
+
+            await verifierSanteServeur();
+
+            const savedToken = sessionStorage.getItem('momocaisse_token');
+            const savedClient = sessionStorage.getItem('momocaisse_client');
+            if (savedToken && savedClient) {
+                try {
+                    authToken = savedToken;
+                    sessionClient = JSON.parse(savedClient);
+                    await ouvrirEspaceClient();
+                    return;
+                } catch (e) {
+                    sessionStorage.clear();
+                }
+            }
+        }
+
+        function persisterDonnees() {
+            persisterDonneesLocal();
+            planifierSyncServeur();
+        }
+
+        function basculerVersOnglet(tabId, element) {
+            document.querySelectorAll('.tab-content').forEach(tab => {
+                tab.style.opacity = "0"; tab.style.transform = "translateY(8px)"; tab.style.display = "none";
+            });
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            
+            const activeTab = document.getElementById(tabId);
+            activeTab.style.display = "block";
+            setTimeout(() => { activeTab.style.opacity = "1"; activeTab.style.transform = "translateY(0)"; }, 20);
+            element.classList.add('active');
+            
+            if(tabId === 'tab-rapports') {
+                renderArchivesPerpetuellesHTML();
+            }
+        }
+
+        function changerSousOngletRapport(subMode) {
+            document.querySelectorAll('#tab-rapports .segmented-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`#tab-rapports .segmented-btn[data-type="${subMode}"]`).classList.add('active');
+            
+            document.querySelectorAll('.sub-report-view').forEach(view => view.classList.remove('active'));
+            if(subMode === 'pv-synthese') {
+                document.getElementById('sub-view-pv-synthese').classList.add('active');
+            } else {
+                document.getElementById('sub-view-pv-archives').classList.add('active');
+                renderArchivesPerpetuellesHTML();
+            }
+        }
+
+        async function declencherActualisationManuelle() {
+            await chargerEtFusionnerDonnees();
+            synchroniserInterfaceGraphique();
+            renderArchivesPerpetuellesHTML();
+            const refreshButtons = document.querySelectorAll('.refresh-btn');
+            refreshButtons.forEach(btn => {
+                btn.style.transform = "rotate(360deg)";
+                setTimeout(() => { btn.style.transform = "none"; }, 400);
+            });
+        }
+
+        function changeCaisseMode(mode) {
+            state.caisseMode = mode;
+            document.querySelectorAll('#tab-caisse .segmented-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`#tab-caisse .segmented-btn[data-type="${mode}"]`).classList.add('active');
+            calculerCaisseFrais();
+        }
+
+        function changeRechargeMode(mode) {
+            state.rechargeMode = mode;
+            document.querySelectorAll('#tab-recharge .segmented-btn').forEach(b => b.classList.remove('active'));
+            document.querySelector(`#tab-recharge .segmented-btn[data-type="${mode}"]`).classList.add('active');
+            calculerRechargeFrais();
+        }
+
+        function calculerCaisseFrais() {
+            let m = parseFloat(document.getElementById('caisse-input-montant').value) || 0;
+            let comm = state.caisseMode === 'retrait' ? extraireGrilleRetrait(m) : 0;
+            document.getElementById('live-caisse-commission').innerText = formaterNombre(comm);
+        }
+
+        function calculerRechargeFrais() {
+            let m = parseFloat(document.getElementById('recharge-input-montant').value) || 0;
+            document.getElementById('live-recharge-commission').innerText = formaterNombre(Math.round(m * 0.05));
+        }
+
+        function synchroniserInterfaceGraphique() {
+            document.getElementById('box-cash').innerText = formaterNombre(state.soldeEspece);
+            document.getElementById('box-momo').innerText = formaterNombre(state.soldeMomo);
+            
+            document.getElementById('rep-v-depot').innerText = formaterNombre(state.stats.volDepot);
+            document.getElementById('rep-v-retrait').innerText = formaterNombre(state.stats.volRetrait);
+            document.getElementById('rep-v-credit').innerText = formaterNombre(state.stats.volCredit);
+            document.getElementById('rep-v-forfait').innerText = formaterNombre(state.stats.volForfait);
+            document.getElementById('rep-v-comm').innerText = formaterNombre(state.commissionsCumulees);
+
+            document.getElementById('setup-input-boutique').value = state.boutique;
+            document.getElementById('setup-input-gerant').value = state.gerant;
+            document.getElementById('prof-lbl-boutique').innerText = state.boutique;
+            document.getElementById('prof-lbl-gerant').innerText = state.gerant;
+            document.getElementById('prof-dash-count').innerText = state.historique.length;
+            document.getElementById('prof-dash-comm').innerText = formaterNombre(state.commissionsCumulees);
+
+            renderLivreJournalHTML();
+        }
+
+        function soumettreCaisseOperation() {
+            let mInput = document.getElementById('caisse-input-montant');
+            let pInput = document.getElementById('caisse-input-phone');
+            let m = parseFloat(mInput.value) || 0; let p = pInput.value.trim();
+
+            if (m <= 0 || p === "") { alert("Veuillez remplir correctement les champs."); return; }
+            let comm = 0;
+
+            if (state.caisseMode === 'depot') {
+                if (state.soldeMomo < m) { alert("Solde MoMo insuffisant."); return; }
+                state.soldeMomo -= m; state.soldeEspece += m; state.stats.volDepot += m;
+            } else {
+                if (state.soldeEspece < m) { alert("Espèces insuffisantes au tiroir."); return; }
+                state.soldeEspece -= m; state.soldeMomo += m; state.stats.volRetrait += m;
+                comm = extraireGrilleRetrait(m);
+            }
+
+            state.commissionsCumulees += comm;
+            state.historique.unshift({
+                id: Date.now(), type: state.caisseMode === 'depot' ? 'Dépôt MoMo' : 'Retrait MoMo',
+                color: state.caisseMode === 'depot' ? 'var(--green-clean)' : 'var(--dark-premium)',
+                montant: m, phone: p, commission: comm,
+                time: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+            });
+
+            mInput.value = ""; pInput.value = "";
+            calculerCaisseFrais(); persisterDonnees(); synchroniserInterfaceGraphique();
+        }
+
+        function soumettreRechargeOperation() {
+            let mInput = document.getElementById('recharge-input-montant');
+            let pInput = document.getElementById('recharge-input-phone');
+            let m = parseFloat(mInput.value) || 0; let p = pInput.value.trim();
+
+            if (m <= 0 || p === "") { alert("Champs invalides."); return; }
+            if (state.soldeMomo < m) { alert("Solde MTN MoMo insuffisant."); return; }
+
+            state.soldeMomo -= m; state.soldeEspece += m;
+            let comm = Math.round(m * 0.05);
+            state.commissionsCumulees += comm;
+
+            state.stats[state.rechargeMode === 'credit' ? 'volCredit' : 'volForfait'] += m;
+            state.historique.unshift({
+                id: Date.now(), type: state.rechargeMode === 'credit' ? 'Crédit GSM' : 'Forfait Internet',
+                color: state.rechargeMode === 'credit' ? 'var(--blue-clean)' : 'var(--purple-clean)',
+                montant: m, phone: p, commission: comm,
+                time: new Date().toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })
+            });
+
+            mInput.value = ""; pInput.value = "";
+            calculerRechargeFrais(); persisterDonnees(); synchroniserInterfaceGraphique();
+        }
+
+        function ajusterSoldesPrincipaux() {
+            let c = document.getElementById('ajust-input-cash').value;
+            let m = document.getElementById('ajust-input-momo').value;
+            if (c !== "") state.soldeEspece = parseFloat(c);
+            if (m !== "") state.soldeMomo = parseFloat(m);
+            
+            document.getElementById('ajust-input-cash').value = "";
+            document.getElementById('ajust-input-momo').value = "";
+            
+            persisterDonnees(); synchroniserInterfaceGraphique();
+            alert("Soldes mis à jour avec succès.");
+        }
+
+        function sauvegarderProfilConfiguration() {
+            let b = document.getElementById('setup-input-boutique').value.trim();
+            let g = document.getElementById('setup-input-gerant').value.trim();
+            
+            if (b !== "") state.boutique = b;
+            if (g !== "") state.gerant = g;
+            
+            persisterDonnees(); synchroniserInterfaceGraphique();
+            alert("Profil mis à jour.");
+        }
+
+        function renderLivreJournalHTML() {
+            let area = document.getElementById('journal-render-area');
+            if (state.historique.length === 0) {
+                area.innerHTML = '<div class="empty-history">Aucune opération enregistrée pour le moment.</div>';
+                return;
+            }
+
+            let html = "";
+            state.historique.forEach(item => {
+                html += `
+                <div class="history-item">
+                    <div class="history-item-left">
+                        <span class="h-title" style="color:${item.color};">${item.type}</span>
+                        <span class="h-sub">Dest: ${item.phone} • ${item.time}</span>
+                    </div>
+                    <div class="history-item-right">
+                        <div class="h-amount">${formaterNombre(item.montant)}</div>
+                        <div class="h-comm">+${item.commission} F Gain</div>
+                    </div>
+                </div>`;
+            });
+            area.innerHTML = html;
+        }
+
+        async function renderArchivesPerpetuellesHTML() {
+            let area = document.getElementById('archives-render-area');
+            let archives = await extraireArchivesIndexedDB();
+            
+            if (archives.length === 0) {
+                area.innerHTML = '<div class="empty-history">Aucun PV archivé de longue durée dans l\'IndexedDB.</div>';
+                return;
+            }
+            
+            let html = "";
+            archives.forEach(arch => {
+                html += `
+                <div class="archive-item">
+                    <div class="archive-header">
+                        <span>🗓️ Clôture du ${arch.date}</span>
+                        <span style="color:var(--green-clean);">+${formaterNombre(arch.totalGain)}</span>
+                    </div>
+                    <div class="archive-body">
+                        <div>Dépôts: ${formaterNombre(arch.depot)}</div>
+                        <div>Retraits: ${formaterNombre(arch.retrait)}</div>
+                        <div>Crédits GSM: ${formaterNombre(arch.credit)}</div>
+                        <div>Forfaits Data: ${formaterNombre(arch.forfait)}</div>
+                    </div>
+                </div>`;
+            });
+            area.innerHTML = html;
+        }
+
+        function reinitialiserCompteursDuJour() {
+            if (confirm("Êtes-vous sûr de vouloir clôturer la session ? Les statistiques journalières seront remises à zéro et sauvegardées définitivement dans l'historique d'IndexedDB.")) {
+                
+                // Préparation du bloc de données à injecter à vie
+                let archiveData = {
+                    timestamp: Date.now(),
+                    date: new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' }),
+                    depot: state.stats.volDepot,
+                    retrait: state.stats.volRetrait,
+                    credit: state.stats.volCredit,
+                    forfait: state.stats.volForfait,
+                    totalGain: state.commissionsCumulees
+                };
+                
+                archiverSessionDansIndexedDB(archiveData);
+                
+                // Réinitialisation des flux courants
+                state.stats = { volDepot: 0, volRetrait: 0, volCredit: 0, volForfait: 0 };
+                state.commissionsCumulees = 0;
+                state.historique = [];
+                
+                persisterDonnees(); 
+                synchroniserInterfaceGraphique();
+                renderArchivesPerpetuellesHTML();
+                
+                alert("Session clôturée avec succès et insérée dans les archives historiques.");
+            }
+        }
+
+        function executerGenerationPDFPremium() {
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            
+            const dateStr = new Date().toLocaleDateString('fr-FR', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            
+            // Header Stylisé
+            doc.setFillColor(11, 15, 25);
+            doc.rect(0, 0, 220, 40, 'F');
+            
+            doc.setTextColor(255, 204, 0);
+            doc.setFont("helvetica", "bold");
+            doc.setFontSize(22);
+            doc.text("MoMoCaisse Elite Pro 🇧🇯", 15, 18);
+            
+            doc.setTextColor(255, 255, 255);
+            doc.setFontSize(10);
+            doc.setFont("helvetica", "normal");
+            doc.text(`PV SYNTHÉTIQUE JOURNALIER — ${dateStr}`, 15, 28);
+            
+            // Informations Point de Vente
+            doc.setTextColor(15, 23, 42);
+            doc.setFontSize(11);
+            doc.setFont("helvetica", "bold");
+            doc.text("STRUCTURE & REPRÉSENTATION :", 15, 52);
+            doc.setFont("helvetica", "normal");
+            doc.text(`Agence / PDV : ${state.boutique}`, 15, 60);
+            doc.text(`Gérant Responsable : ${state.gerant}`, 15, 66);
+            if (sessionClient) {
+                doc.text(`N° Compte Client : ${sessionClient.numero_compte}`, 15, 72);
+            }
+            
+            // États des Coffres
+            doc.setFont("helvetica", "bold");
+            doc.text("SITUATION DES LIQUIDITÉS EN CLÔTURE :", 115, 52);
+            doc.setFont("helvetica", "normal");
+            doc.text(`Espèces Tiroir : ${formaterNombre(state.soldeEspece)}`, 115, 60);
+            doc.text(`Compte Électronique : ${formaterNombre(state.soldeMomo)}`, 115, 66);
+
+            // Tableau Récapitulatif
+            const colonnes = ["Indicateurs d'Activité (Flux)", "Valeurs Métriques (FCFA)"];
+            const lignes = [
+                ["Volume Global Dépôts", formaterNombre(state.stats.volDepot)],
+                ["Volume Global Retraits", formaterNombre(state.stats.volRetrait)],
+                ["Ventes Crédit GSM (Flotte)", formaterNombre(state.stats.volCredit)],
+                ["Ventes Forfaits Data (Internet)", formaterNombre(state.stats.volForfait)],
+                ["Marge Bénéficiaire Net (Commissions Générées)", formaterNombre(state.commissionsCumulees)]
+            ];
+
+            doc.autoTable({
+                startY: 78,
+                head: [colonnes],
+                body: lignes,
+                theme: 'striped',
+                headStyles: { fillColor: [15, 23, 42], textColor: [255, 255, 255], fontStyle: 'bold' },
+                footStyles: { fillColor: [16, 185, 129], textColor: [255, 255, 255] },
+                styles: { fontSize: 10, cellPadding: 5 }
+            });
+
+            // Footer Signature
+            const finalY = doc.lastAutoTable.finalY + 20;
+            doc.setDrawColor(226, 232, 240);
+            doc.line(15, finalY, 195, finalY);
+            
+            doc.setFontSize(8);
+            doc.setTextColor(100, 116, 139);
+            doc.text("Document certifié et généré par l'infrastructure locale sécurisée de MoMoCaisse Pro OS.", 15, finalY + 10);
+            doc.text("Signature du Gérant Certifié", 150, finalY + 18);
+            
+            doc.save(`PV_Journalier_${dateStr.replace(/\//g, '-')}.pdf`);
+        }
+
+        // Démarrage
+        window.addEventListener('DOMContentLoaded', initialiserApplication);
+    </script>
+</body>
+</html>
